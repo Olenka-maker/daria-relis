@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakura — Бронювання столика</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a class="logo" href="index.html">SAKURA<span>桜</span></a>
+
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="index.html#menu">Меню</a></li>
+                <li><a href="index.html#offers">Акції</a></li>
+                <li><a href="index.html#about">Про нас</a></li>
+                <li><a href="index.html#contacts">Контакти</a></li>
+            </ul>
+
+            <a href="booking.html" class="btn">Бронювання</a>
+
+        </nav>
+    </header>
+
+    <section class="booking-header">
+
+        <h1>Забронюйте столик</h1>
+
+        <p>Створіть свій особливий момент у ресторані Sakura.</p>
+
+    </section>
+
+    <main class="container">
+
+        <section class="booking-section">
+
+            <div class="booking-photo">
+
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000" alt="Столики ресторану">
+
+                <div class="booking-info">
+                    <h2>Чекаємо на вас!</h2>
+                   
+                </div>
+
+            </div>
+
+            <div class="form-container">
+
+                <h2>Бронювання</h2>
+
+                <p>Заповніть інформацію про ваш візит.</p>
+
+                <form id="bookingForm">
+
+                    <div class="form-group">
+
+                        <label for="name">Ваше ім'я</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Введіть ім'я"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="phone">Номер телефону</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="+380..."
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="date">Дата</label>
+
+                            <input type="date" id="date" required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="time">Час</label>
+
+                            <select id="time" required>
+                                <option value="">Оберіть час</option>
+                                <option>12:00</option>
+                                <option>13:00</option>
+                                <option>14:00</option>
+                                <option>15:00</option>
+                                <option>16:00</option>
+                                <option>17:00</option>
+                                <option>18:00</option>
+                                <option>19:00</option>
+                                <option>20:00</option>
+                                <option>21:00</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="guests">Кількість гостей</label>
+
+                        <select id="guests" required>
+                            <option value="">Оберіть кількість гостей</option>
+                            <option>1 гість</option>
+                            <option>2 гості</option>
+                            <option>3 гості</option>
+                            <option>4 гості</option>
+                            <option>5 гостей</option>
+                            <option>6 гостей</option>
+                            <option>7 гостей</option>
+                            <option>8 гостей</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="occasion">Привід для зустрічі</label>
+
+                        <select id="occasion">
+                            <option>Звичайний візит</option>
+                            <option>Романтична вечеря</option>
+                            <option>День народження</option>
+                            <option>Сімейна зустріч</option>
+                            <option>Інше</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="comment">Особливі побажання</label>
+
+                        <textarea
+                            id="comment"
+                            placeholder="Наприклад, столик біля вікна"
+                            rows="4"
+                        ></textarea>
+
+                    </div>
+
+                    <button type="submit" class="btn booking-btn">
+                        Оформити бронювання
+                    </button>
+
+                    <div id="message" class="success-message" role="status"></div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div class="footer-brand">
+            <h2>SAKURA 桜</h2>
+            <p>Japanese Restaurant</p>
+        </div>
+
+        <div>
+            <h3>Контакти</h3>
+            <p>м. КИЇВ</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Навігація</h3>
+            <a href="index.html">Головна</a>
+            <a href="index.html#menu">Меню ресторану</a>
+            <a href="booking.html">Бронювання</a>
+        </div>
+
+    </footer>
+
+    <div class="copyright">
+        © 2026 Sakura Restaurant. Навчальний проєкт.
+    </div>
+
+    <script>
+
+        const form = document.getElementById("bookingForm");
+        const message = document.getElementById("message");
+        const dateInput = document.getElementById("date");
+
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        dateInput.min = `${year}-${month}-${day}`;
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const date = document.getElementById("date").value;
+            const time = document.getElementById("time").value;
+
+            message.textContent =
+                name + ", ви обрали " + date + " о " + time +
+                ". Це демонстраційне бронювання, заявка не надсилається ресторану.";
+
+            message.style.display = "block";
+
+            form.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>
